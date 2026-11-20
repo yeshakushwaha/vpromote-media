@@ -1349,3 +1349,677 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+/* ================================
+   WORK RESULTS SECTION
+================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const steps = document.querySelectorAll(".stair-step");
+
+  // Scroll reveal with stagger effect
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        const index = [...steps].indexOf(entry.target);
+
+        setTimeout(() => {
+          entry.target.classList.add("is-visible");
+        }, index * 180);
+
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.15
+  });
+
+  steps.forEach(step => observer.observe(step));
+
+
+  // 3D Mouse Hover Effect
+  steps.forEach(step => {
+
+    const box = step.querySelector(".step-box");
+    const icon = step.querySelector(".step-icon");
+
+    step.addEventListener("mousemove", (e) => {
+
+      if (window.matchMedia("(hover: none)").matches) return;
+
+      const rect = step.getBoundingClientRect();
+
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -5;
+      const rotateY = ((x - centerX) / centerX) * 6;
+
+      step.style.setProperty("--tilt-x", `${rotateX}deg`);
+      step.style.setProperty("--tilt-y", `${rotateY}deg`);
+      step.style.setProperty("--lift", "-15px");
+
+      // Cursor spotlight
+      const boxRect = box.getBoundingClientRect();
+
+      box.style.setProperty(
+        "--mx",
+        `${e.clientX - boxRect.left}px`
+      );
+
+      box.style.setProperty(
+        "--my",
+        `${e.clientY - boxRect.top}px`
+      );
+
+      box.classList.add("active-glow");
+
+    });
+
+    // Reset on mouse leave
+    step.addEventListener("mouseleave", () => {
+
+      step.style.setProperty("--tilt-x", "0deg");
+      step.style.setProperty("--tilt-y", "0deg");
+      step.style.setProperty("--lift", "0px");
+
+      box.classList.remove("active-glow");
+
+      box.style.setProperty("--mx", "50%");
+      box.style.setProperty("--my", "50%");
+
+    });
+
+  });
+
+});
+
+/* =========================================
+   WORK RESULTS SECTION JS
+========================================= */
+(() => {
+  const revealItems = document.querySelectorAll('.reveal-item');
+  if (!revealItems.length) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(item => item.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      currentObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+  revealItems.forEach(item => observer.observe(item));
+})();
+
+
+/* ===========================================================================================================
+============================================================================================================== */
+
+/* =========================================
+   ABOUT US PAGE JS
+========================================= */
+
+/* =====================================================
+   ARTCRAFT WEBSITE
+   COMPLETE JAVASCRIPT
+   GSAP + SCROLLTRIGGER
+===================================================== */
+
+gsap.registerPlugin(ScrollTrigger);
+
+
+/* =====================================================
+   1. MOBILE NAVIGATION
+===================================================== */
+
+const menuToggle =
+    document.getElementById("menuToggle") ||
+    document.querySelector(".menu-toggle");
+
+const navMenu =
+    document.getElementById("navMenu") ||
+    document.querySelector(".nav-menu");
+
+
+function closeMobileMenu() {
+
+    if (navMenu) {
+        navMenu.classList.remove("open");
+    }
+
+    if (menuToggle) {
+        menuToggle.classList.remove("active");
+    }
+
+    document.body.style.overflow = "";
+
+}
+
+
+if (menuToggle && navMenu) {
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen =
+            !navMenu.classList.contains("open");
+
+        navMenu.classList.toggle("open", isOpen);
+
+        menuToggle.classList.toggle("active", isOpen);
+
+        document.body.style.overflow =
+            isOpen ? "hidden" : "";
+
+    });
+
+
+    // Close menu on navigation click
+
+    navMenu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", closeMobileMenu);
+
+    });
+
+
+    // Close menu with Escape key
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            closeMobileMenu();
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+   2. HERO & GALLERY ELEMENTS
+===================================================== */
+
+const hero = document.querySelector(".hero");
+
+const gallery = document.querySelector(".gallery-track");
+
+const cards = gallery
+    ? gsap.utils.toArray(".gallery-card", gallery)
+    : [];
+
+let galleryTimeline = null;
+
+let galleryTrigger = null;
+
+let resizeTimer = null;
+
+
+/* =====================================================
+   3. SLIDER STATE
+===================================================== */
+
+const sliderState = {
+    progress: 0
+};
+
+
+/* =====================================================
+   4. RESPONSIVE SETTINGS
+===================================================== */
+
+function getSliderSettings() {
+
+    const width = window.innerWidth;
+
+    if (width <= 380) {
+
+        return {
+            spacing: 82,
+            curveHeight: 35,
+            rotation: 24,
+            depth: 15,
+            scrollDistance: 1.5
+        };
+
+    }
+
+    if (width <= 600) {
+
+        return {
+            spacing: 100,
+            curveHeight: 45,
+            rotation: 27,
+            depth: 20,
+            scrollDistance: 1.6
+        };
+
+    }
+
+    if (width <= 900) {
+
+        return {
+            spacing: 115,
+            curveHeight: 55,
+            rotation: 29,
+            depth: 30,
+            scrollDistance: 1.8
+        };
+
+    }
+
+    return {
+        spacing: 125,
+        curveHeight: 65,
+        rotation: 32,
+        depth: 40,
+        scrollDistance: 2
+    };
+
+}
+
+
+/* =====================================================
+   5. GALLERY IMAGE POSITIONING
+===================================================== */
+
+function renderGallery() {
+
+    if (!cards.length) return;
+
+    const settings = getSliderSettings();
+
+    const screenWidth = window.innerWidth;
+
+    const totalWidth = cards.length * settings.spacing;
+
+    const centerIndex = (cards.length - 1) / 2;
+
+    // Total horizontal scroll movement
+
+    const movement =
+        sliderState.progress *
+        totalWidth *
+        settings.scrollDistance;
+
+
+    cards.forEach((card, index) => {
+
+        // Initial horizontal position
+
+        let x =
+            (index - centerIndex) *
+            settings.spacing;
+
+        // Scroll movement
+
+        x -= movement;
+
+
+        // Infinite gallery wrapping
+
+        x = gsap.utils.wrap(
+            -totalWidth / 2,
+            totalWidth / 2,
+            x
+        );
+
+
+        // Distance from center
+
+        const normalized = Math.min(
+            Math.abs(x) / (screenWidth * 0.55),
+            1
+        );
+
+        const direction = x < 0 ? -1 : 1;
+
+
+        // First and last cards are larger
+
+        const isEdge =
+            index === 0 ||
+            index === cards.length - 1;
+
+
+        // Two-row staggered layout
+
+        const row = index % 2;
+
+        const baseY = row === 0 ? 0 : 100;
+
+        const curveY =
+            Math.pow(normalized, 2) *
+            settings.curveHeight;
+
+
+        // Vertical position
+
+        const y = baseY + curveY;
+
+
+        // Image rotation
+
+        const rotationY =
+            direction *
+            normalized *
+            settings.rotation;
+
+        const rotationZ =
+            direction *
+            normalized *
+            -4;
+
+
+        // Depth and scale
+
+        const depth =
+            normalized * settings.depth;
+
+        const scale =
+            1 - normalized * 0.08;
+
+
+        // Large edge image treatment
+
+        const finalY = isEdge ? 0 : y;
+
+        const finalRotationY =
+            isEdge ? direction * 5 : rotationY;
+
+        const finalRotationZ =
+            isEdge ? 0 : rotationZ;
+
+        const finalScale =
+            isEdge ? 1 : scale;
+
+
+        // Apply transforms
+
+        gsap.set(card, {
+
+            x: x - card.offsetWidth / 2,
+
+            y: finalY,
+
+            z: depth,
+
+            rotationY: finalRotationY,
+
+            rotationZ: finalRotationZ,
+
+            scale: finalScale,
+
+            opacity: 1,
+
+            zIndex: isEdge
+                ? 90
+                : 100 - Math.round(normalized * 40)
+
+        });
+
+    });
+
+}
+
+
+/* =====================================================
+   6. DESTROY OLD SLIDER
+===================================================== */
+
+function destroySlider() {
+
+    if (galleryTrigger) {
+
+        galleryTrigger.kill();
+
+        galleryTrigger = null;
+
+    }
+
+    if (galleryTimeline) {
+
+        galleryTimeline.kill();
+
+        galleryTimeline = null;
+
+    }
+
+    gsap.killTweensOf(sliderState);
+
+}
+
+
+/* =====================================================
+   7. CREATE SCROLL CONTROLLED SLIDER
+===================================================== */
+
+function createCurvedSlider() {
+
+    if (!hero || !gallery || !cards.length) return;
+
+
+    // Remove old animation
+
+    destroySlider();
+
+
+    const settings = getSliderSettings();
+
+
+    // Reset animation state
+
+    sliderState.progress = 0;
+
+
+    // Initial gallery positions
+
+    renderGallery();
+
+
+    // Create scroll animation
+
+    galleryTimeline = gsap.timeline({
+
+        scrollTrigger: {
+
+            trigger: hero,
+
+            start: "top top",
+
+            end: () => {
+
+                return "+=" +
+                    window.innerHeight *
+                    settings.scrollDistance;
+
+            },
+
+            scrub: 1,
+
+            pin: true,
+
+            pinSpacing: true,
+
+            anticipatePin: 1,
+
+            invalidateOnRefresh: true,
+
+            markers: false,
+
+            onUpdate: renderGallery,
+
+            onRefresh: renderGallery
+
+        }
+
+    });
+
+
+    // Scroll controls gallery movement
+
+    galleryTimeline.to(sliderState, {
+
+        progress: 1,
+
+        duration: 1,
+
+        ease: "none",
+
+        onUpdate: renderGallery
+
+    });
+
+
+    galleryTrigger =
+        galleryTimeline.scrollTrigger;
+
+
+}
+
+
+/* =====================================================
+   8. INITIALIZE WEBSITE
+===================================================== */
+
+function initializeWebsite() {
+
+    if (!hero || !gallery || !cards.length) {
+
+        console.warn(
+            "Hero or gallery elements are missing."
+        );
+
+        return;
+
+    }
+
+
+    createCurvedSlider();
+
+    ScrollTrigger.refresh();
+
+}
+
+
+/* =====================================================
+   9. RESIZE HANDLING
+===================================================== */
+
+window.addEventListener("resize", () => {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+
+        createCurvedSlider();
+
+        ScrollTrigger.refresh();
+
+    }, 350);
+
+});
+
+
+/* =====================================================
+   10. SMOOTH ANCHOR NAVIGATION
+===================================================== */
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+    anchor.addEventListener("click", function(event) {
+
+        const href = this.getAttribute("href");
+
+        if (!href || href === "#") return;
+
+        const target = document.querySelector(href);
+
+        if (!target) return;
+
+
+        event.preventDefault();
+
+        closeMobileMenu();
+
+
+        // Scroll to target
+
+        target.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
+        });
+
+    });
+
+});
+
+
+/* =====================================================
+   11. PAGE VISIBILITY HANDLING
+===================================================== */
+
+document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+
+        ScrollTrigger.getAll().forEach(trigger => {
+
+            trigger.disable(false);
+
+        });
+
+    } else {
+
+        ScrollTrigger.getAll().forEach(trigger => {
+
+            trigger.enable(false);
+
+        });
+
+        ScrollTrigger.refresh();
+
+    }
+
+});
+
+
+/* =====================================================
+   12. PAGE LOAD
+===================================================== */
+
+if (document.readyState === "complete") {
+
+    initializeWebsite();
+
+} else {
+
+    window.addEventListener(
+        "load",
+        initializeWebsite,
+        { once: true }
+    );
+
+}
+
+
+/* =====================================================
+   END OF SCRIPT
+===================================================== */

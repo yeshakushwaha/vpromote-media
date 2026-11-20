@@ -1,0 +1,438 @@
+
+/* =====================================
+   HERO SECTION - FINAL DESIGN
+===================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: #fff;
+    overflow-x: hidden;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+main {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.hero {
+    width: 100%;
+    height: 674px;
+    min-height: 674px;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background:
+        radial-gradient(
+            ellipse at 28% 70%,
+            rgba(196,255,151,.65),
+            transparent 48%
+        ),
+        linear-gradient(
+            110deg,
+            #f5ffef,
+            #ffffff 65%,
+            #fbfff8
+        );
+}
+
+.hero-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(172,255,104,.4),
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+/* INTRO */
+
+.hero-intro {
+    position: absolute;
+    top: 35px;
+    left: 2.5%;
+    width: 440px;
+    z-index: 5;
+}
+
+.intro-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.intro-icon {
+    font-size: 19px;
+}
+
+.hero-intro p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777;
+    max-width: 455px;
+}
+
+/* CREATIVE HEADING */
+
+.creative-title {
+    position: absolute;
+    top: 27px;
+    left: 44.5%;
+    font-size: clamp(65px, 8.3vw, 104px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -5px;
+    white-space: nowrap;
+    color: #050505;
+}
+
+.brands-title {
+    position: absolute;
+    top: 158px;
+    left: 2.5%;
+    font-size: clamp(65px, 8vw, 100px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -5px;
+    white-space: nowrap;
+    color: #050505;
+}
+
+/* CTA BUTTON */
+
+.round-cta {
+    position: absolute;
+    top: 142px;
+    right: 7%;
+    width: 137px;
+    height: 137px;
+    background: #baff70;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #111;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.round-cta:hover {
+    transform: scale(1.06);
+}
+
+.round-arrow {
+    font-size: 20px;
+}
+
+
+/* =====================================
+   IMAGE GALLERY
+===================================== */
+
+.gallery-area {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 402px;
+    overflow: hidden;
+    perspective: 1300px;
+    z-index: 3;
+}
+
+.gallery-track {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.gallery-card {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 135px;
+    height: 155px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #eee;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    box-shadow: none;
+    will-change: transform;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Large side images */
+
+.gallery-card:first-child,
+.gallery-card:last-child {
+    width: 215px;
+    height: 402px;
+    top: 0;
+    border-radius: 0;
+}
+
+/* Curved bottom */
+
+.gallery-arc {
+    position: absolute;
+    width: 80%;
+    height: 290px;
+    left: 10%;
+    bottom: -210px;
+    border: 5px solid #b5ff70;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    box-shadow: 0 -4px 15px rgba(180,255,100,.25);
+    pointer-events: none;
+}
+
+.gallery-bottom-glow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: radial-gradient(
+        ellipse at center bottom,
+        rgba(183,255,111,.42),
+        transparent 75%
+    );
+    pointer-events: none;
+}
+
+
+/* =====================================
+   TRUST SECTION
+===================================== */
+
+.trust-section {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    padding: 76px 2.5% 35px;
+    box-sizing: border-box;
+    background: #f5f5f5;
+}
+
+.trust-top {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: 2.5fr .8fr .4fr;
+    gap: 35px;
+    align-items: start;
+    margin: 0;
+}
+
+.trust-top h2 {
+    font-size: clamp(27px, 3.5vw, 44px);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -.8px;
+}
+
+.trust-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.trust-stat strong {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.trust-stat span,
+.trust-stat small {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #777;
+}
+
+.trust-stat .stars {
+    color: #ff9800;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+
+/* LOGOS */
+
+.client-logos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: none;
+    margin: 55px 0 0;
+    padding-bottom: 45px;
+    border-bottom: 1px solid #ddd;
+}
+
+.client-logo {
+    color: #777;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 1;
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media(max-width: 900px) {
+
+    .hero {
+        height: 620px;
+        min-height: 620px;
+    }
+
+    .creative-title {
+        font-size: 75px;
+    }
+
+    .brands-title {
+        font-size: 72px;
+    }
+
+    .round-cta {
+        width: 100px;
+        height: 100px;
+    }
+
+    .gallery-card:first-child,
+    .gallery-card:last-child {
+        width: 155px;
+    }
+
+    .trust-top {
+        grid-template-columns: 2fr 1fr .7fr;
+        gap: 20px;
+    }
+
+    .trust-top h2 {
+        font-size: 29px;
+    }
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width: 600px) {
+
+    .hero {
+        height: 590px;
+        min-height: 590px;
+    }
+
+    .hero-intro {
+        top: 30px;
+        left: 5%;
+        width: 65%;
+    }
+
+    .hero-intro p {
+        font-size: 11px;
+    }
+
+    .creative-title {
+        top: 145px;
+        left: 5%;
+        font-size: clamp(48px, 12vw, 68px);
+        letter-spacing: -3px;
+    }
+
+    .brands-title {
+        top: 215px;
+        left: 5%;
+        font-size: clamp(38px, 10vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .round-cta {
+        top: 85px;
+        right: 5%;
+        width: 75px;
+        height: 75px;
+        font-size: 10px;
+    }
+
+    .gallery-area {
+        height: 260px;
+    }
+
+    .gallery-card {
+        width: 85px;
+        height: 110px;
+    }
+
+    .gallery-card:first-child,
+    .gallery-card:last-child {
+        width: 105px;
+        height: 260px;
+    }
+
+    .gallery-arc {
+        width: 95%;
+        left: 2.5%;
+        height: 160px;
+        bottom: -120px;
+        border-width: 3px;
+    }
+
+    .trust-section {
+        padding: 35px 5%;
+        min-height: auto;
+    }
+
+    .trust-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .trust-top h2 {
+        grid-column: 1 / -1;
+        font-size: 25px;
+    }
+
+    .trust-stat strong {
+        font-size: 28px;
+    }
+
+    .trust-stat span,
+    .trust-stat small {
+        font-size: 10px;
+    }
+
+    .client-logos {
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .client-logo {
+        font-size: 12px;
+    }
+}
