@@ -1175,44 +1175,38 @@
       <!-- =========================
         BLOGS SECTION
       ========================= -->
+      <section class="vp-blog-section" id="blogs">
+        <div class="vp-blog-container">
+          <div class="vp-blog-heading">
+            <div class="vp-blog-intro">
+              <span class="vp-blog-eyebrow"><span class="vp-eyebrow-dot"></span> INSIGHTS &amp; IDEAS</span>
+              <h2>Creative Minds.<span>Fresh Perspectives.</span></h2>
+            </div>
+            <div class="vp-blog-description">
+              <p>Explore ideas, strategies and creative insights that help brands grow, connect and stand out in today's digital world.</p>
+              <a href="blog.html" class="vp-view-all">View All Articles <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <!-- Keep this ID: home-blogs.js uses it to render Supabase articles -->
+          <div id="homeBlogGrid" class="vp-blog-grid">
+            <p class="vp-blog-loading">Loading latest articles…</p>
+          </div>
+
+          <div class="vp-blog-footer">
+            <a href="blog.html" class="vp-explore-btn"><span>Explore All Blogs</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
+      </section>
+
       <section class="blogs-section">
-        <!-- <div class="blogs-glow"></div> -->
         <!-- <div class="blogs-inner">
-          <h2 class="blogs-heading">BLOGS</h2>
-
-          <div class="blogs-grid">
-            <a href="#" class="blog-card">
-              <div class="blog-image">
-                <img
-                  src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85"
-                  alt="Laptop and workspace"
-                />
-                <span class="blog-arrow">↗</span>
-              </div>
-              <h3>Top Digital Trends for 2026</h3>
-            </a>
-
-            <a href="#" class="blog-card">
-              <div class="blog-image">
-                <img
-                  src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=900&q=85"
-                  alt="Mobile technology"
-                />
-                <span class="blog-arrow">↗</span>
-              </div>
-              <h3>How to Boost Your SEO</h3>
-            </a>
-
-            <a href="#" class="blog-card">
-              <div class="blog-image">
-                <img
-                  src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85"
-                  alt="Smartphone technology"
-                />
-                <span class="blog-arrow">↗</span>
-              </div>
-              <h3>The Future of AI Design</h3>
-            </a>
+          <h2 class="blogs-heading">LATEST BLOGS</h2>
+          <div id="homeBlogGrid" class="blogs-grid">
+            <p style="grid-column:1/-1;text-align:center">Loading latest articles…</p>
+          </div>
+          <div style="text-align:center;margin:28px 0 12px">
+            <a href="blog.html" class="hero-btn"><span>Explore All Blogs</span><i>→</i></a>
           </div>
         </div> -->
 
@@ -1340,5 +1334,6 @@
     </div>
 
     <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/cms/home-blogs.js"></script>
   </body>
 </html>

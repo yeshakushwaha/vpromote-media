@@ -302,8 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       image.style.transform = `scale(${lerp(1, 1.12, t)})`;
     } else if (p < PHASE_2) {
-
-    /* =====================================
+      /* =====================================
        PHASE 2
        IMAGE EXPANDS TO FULL WIDTH
     ===================================== */
@@ -328,8 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       image.style.transform = `scale(${lerp(1.12, 1.2, t)})`;
     } else {
-
-    /* =====================================
+      /* =====================================
        PHASE 3
        IMAGE TAKES COMPLETE AVAILABLE HEIGHT
     ===================================== */
@@ -1249,7 +1247,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-
 /* ============================
    NEWSLETTER FORM - WEB3FORMS
 ============================ */
@@ -1289,44 +1286,31 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const formData = new FormData();
 
-      formData.append(
-        "access_key",
-        "4ec2990e-d7fe-4493-bfc0-197c317964f2"
-      );
+      formData.append("access_key", "4ec2990e-d7fe-4493-bfc0-197c317964f2");
 
       formData.append("email", email);
-      formData.append(
-        "subject",
-        "New Newsletter Subscriber - VPromote Media"
-      );
+      formData.append("subject", "New Newsletter Subscriber - VPromote Media");
       formData.append("from_name", "VPromote Media");
 
-      const response = await fetch(
-        "https://api.web3forms.com/submit",
-        {
-          method: "POST",
-          body: formData,
-          signal: controller.signal
-        }
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+        signal: controller.signal,
+      });
 
       const result = await response.json();
 
       console.log("Web3Forms Response:", result);
 
       if (!response.ok || result.success !== true) {
-        throw new Error(
-          result.message || "Unable to submit your email."
-        );
+        throw new Error(result.message || "Unable to submit your email.");
       }
 
-      ctaMessage.textContent =
-        "Thank you! You have successfully subscribed.";
+      ctaMessage.textContent = "Thank you! You have successfully subscribed.";
 
       ctaMessage.className = "cta-message success";
 
       newsletterForm.reset();
-
     } catch (error) {
       console.error("Newsletter Error:", error);
 
@@ -1339,7 +1323,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       ctaMessage.className = "cta-message error";
-
     } finally {
       clearTimeout(timeout);
 
@@ -1354,42 +1337,36 @@ document.addEventListener("DOMContentLoaded", () => {
 ================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const steps = document.querySelectorAll(".stair-step");
 
   // Scroll reveal with stagger effect
-  const observer = new IntersectionObserver((entries) => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const index = [...steps].indexOf(entry.target);
 
-    entries.forEach(entry => {
+          setTimeout(() => {
+            entry.target.classList.add("is-visible");
+          }, index * 180);
 
-      if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+    },
+  );
 
-        const index = [...steps].indexOf(entry.target);
-
-        setTimeout(() => {
-          entry.target.classList.add("is-visible");
-        }, index * 180);
-
-        observer.unobserve(entry.target);
-      }
-
-    });
-
-  }, {
-    threshold: 0.15
-  });
-
-  steps.forEach(step => observer.observe(step));
-
+  steps.forEach((step) => observer.observe(step));
 
   // 3D Mouse Hover Effect
-  steps.forEach(step => {
-
+  steps.forEach((step) => {
     const box = step.querySelector(".step-box");
     const icon = step.querySelector(".step-icon");
 
     step.addEventListener("mousemove", (e) => {
-
       if (window.matchMedia("(hover: none)").matches) return;
 
       const rect = step.getBoundingClientRect();
@@ -1410,23 +1387,15 @@ document.addEventListener("DOMContentLoaded", () => {
       // Cursor spotlight
       const boxRect = box.getBoundingClientRect();
 
-      box.style.setProperty(
-        "--mx",
-        `${e.clientX - boxRect.left}px`
-      );
+      box.style.setProperty("--mx", `${e.clientX - boxRect.left}px`);
 
-      box.style.setProperty(
-        "--my",
-        `${e.clientY - boxRect.top}px`
-      );
+      box.style.setProperty("--my", `${e.clientY - boxRect.top}px`);
 
       box.classList.add("active-glow");
-
     });
 
     // Reset on mouse leave
     step.addEventListener("mouseleave", () => {
-
       step.style.setProperty("--tilt-x", "0deg");
       step.style.setProperty("--tilt-y", "0deg");
       step.style.setProperty("--lift", "0px");
@@ -1435,37 +1404,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
       box.style.setProperty("--mx", "50%");
       box.style.setProperty("--my", "50%");
-
     });
-
   });
-
 });
 
 /* =========================================
    WORK RESULTS SECTION JS
 ========================================= */
 (() => {
-  const revealItems = document.querySelectorAll('.reveal-item');
+  const revealItems = document.querySelectorAll(".reveal-item");
   if (!revealItems.length) return;
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach(item => item.classList.add('is-visible'));
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
     return;
   }
 
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      currentObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+  );
 
-  revealItems.forEach(item => observer.observe(item));
+  revealItems.forEach((item) => observer.observe(item));
 })();
-
 
 /* ===========================================================================================================
 ============================================================================================================== */
@@ -1482,73 +1452,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
 gsap.registerPlugin(ScrollTrigger);
 
-
 /* =====================================================
    1. MOBILE NAVIGATION
 ===================================================== */
 
 const menuToggle =
-    document.getElementById("menuToggle") ||
-    document.querySelector(".menu-toggle");
+  document.getElementById("menuToggle") ||
+  document.querySelector(".menu-toggle");
 
 const navMenu =
-    document.getElementById("navMenu") ||
-    document.querySelector(".nav-menu");
-
+  document.getElementById("navMenu") || document.querySelector(".nav-menu");
 
 function closeMobileMenu() {
+  if (navMenu) {
+    navMenu.classList.remove("open");
+  }
 
-    if (navMenu) {
-        navMenu.classList.remove("open");
-    }
+  if (menuToggle) {
+    menuToggle.classList.remove("active");
+  }
 
-    if (menuToggle) {
-        menuToggle.classList.remove("active");
-    }
-
-    document.body.style.overflow = "";
-
+  document.body.style.overflow = "";
 }
-
 
 if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = !navMenu.classList.contains("open");
 
-    menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("open", isOpen);
 
-        const isOpen =
-            !navMenu.classList.contains("open");
+    menuToggle.classList.toggle("active", isOpen);
 
-        navMenu.classList.toggle("open", isOpen);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  });
 
-        menuToggle.classList.toggle("active", isOpen);
+  // Close menu on navigation click
 
-        document.body.style.overflow =
-            isOpen ? "hidden" : "";
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMobileMenu);
+  });
 
-    });
+  // Close menu with Escape key
 
-
-    // Close menu on navigation click
-
-    navMenu.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", closeMobileMenu);
-
-    });
-
-
-    // Close menu with Escape key
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape") {
-            closeMobileMenu();
-        }
-
-    });
-
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMobileMenu();
+    }
+  });
 }
-
 
 /* =====================================================
    2. HERO & GALLERY ELEMENTS
@@ -1558,9 +1509,7 @@ const hero = document.querySelector(".hero");
 
 const gallery = document.querySelector(".gallery-track");
 
-const cards = gallery
-    ? gsap.utils.toArray(".gallery-card", gallery)
-    : [];
+const cards = gallery ? gsap.utils.toArray(".gallery-card", gallery) : [];
 
 let galleryTimeline = null;
 
@@ -1568,457 +1517,370 @@ let galleryTrigger = null;
 
 let resizeTimer = null;
 
-
 /* =====================================================
    3. SLIDER STATE
 ===================================================== */
 
 const sliderState = {
-    progress: 0
+  progress: 0,
 };
-
 
 /* =====================================================
    4. RESPONSIVE SETTINGS
 ===================================================== */
 
 function getSliderSettings() {
+  const width = window.innerWidth;
 
-    const width = window.innerWidth;
-
-    if (width <= 380) {
-
-        return {
-            spacing: 82,
-            curveHeight: 35,
-            rotation: 24,
-            depth: 15,
-            scrollDistance: 1.5
-        };
-
-    }
-
-    if (width <= 600) {
-
-        return {
-            spacing: 100,
-            curveHeight: 45,
-            rotation: 27,
-            depth: 20,
-            scrollDistance: 1.6
-        };
-
-    }
-
-    if (width <= 900) {
-
-        return {
-            spacing: 115,
-            curveHeight: 55,
-            rotation: 29,
-            depth: 30,
-            scrollDistance: 1.8
-        };
-
-    }
-
+  if (width <= 380) {
     return {
-        spacing: 125,
-        curveHeight: 65,
-        rotation: 32,
-        depth: 40,
-        scrollDistance: 2
+      spacing: 82,
+      curveHeight: 35,
+      rotation: 24,
+      depth: 15,
+      scrollDistance: 1.5,
     };
+  }
 
+  if (width <= 600) {
+    return {
+      spacing: 100,
+      curveHeight: 45,
+      rotation: 27,
+      depth: 20,
+      scrollDistance: 1.6,
+    };
+  }
+
+  if (width <= 900) {
+    return {
+      spacing: 115,
+      curveHeight: 55,
+      rotation: 29,
+      depth: 30,
+      scrollDistance: 1.8,
+    };
+  }
+
+  return {
+    spacing: 125,
+    curveHeight: 65,
+    rotation: 32,
+    depth: 40,
+    scrollDistance: 2,
+  };
 }
-
 
 /* =====================================================
    5. GALLERY IMAGE POSITIONING
 ===================================================== */
 
 function renderGallery() {
+  if (!cards.length) return;
 
-    if (!cards.length) return;
+  const settings = getSliderSettings();
 
-    const settings = getSliderSettings();
+  const screenWidth = window.innerWidth;
 
-    const screenWidth = window.innerWidth;
+  const totalWidth = cards.length * settings.spacing;
 
-    const totalWidth = cards.length * settings.spacing;
+  const centerIndex = (cards.length - 1) / 2;
 
-    const centerIndex = (cards.length - 1) / 2;
+  // Total horizontal scroll movement
 
-    // Total horizontal scroll movement
+  const movement = sliderState.progress * totalWidth * settings.scrollDistance;
 
-    const movement =
-        sliderState.progress *
-        totalWidth *
-        settings.scrollDistance;
+  cards.forEach((card, index) => {
+    // Initial horizontal position
 
+    let x = (index - centerIndex) * settings.spacing;
 
-    cards.forEach((card, index) => {
+    // Scroll movement
 
-        // Initial horizontal position
+    x -= movement;
 
-        let x =
-            (index - centerIndex) *
-            settings.spacing;
+    // Infinite gallery wrapping
 
-        // Scroll movement
+    x = gsap.utils.wrap(-totalWidth / 2, totalWidth / 2, x);
 
-        x -= movement;
+    // Distance from center
 
+    const normalized = Math.min(Math.abs(x) / (screenWidth * 0.55), 1);
 
-        // Infinite gallery wrapping
+    const direction = x < 0 ? -1 : 1;
 
-        x = gsap.utils.wrap(
-            -totalWidth / 2,
-            totalWidth / 2,
-            x
-        );
+    // First and last cards are larger
 
+    const isEdge = index === 0 || index === cards.length - 1;
 
-        // Distance from center
+    // Two-row staggered layout
 
-        const normalized = Math.min(
-            Math.abs(x) / (screenWidth * 0.55),
-            1
-        );
+    const row = index % 2;
 
-        const direction = x < 0 ? -1 : 1;
+    const baseY = row === 0 ? 0 : 100;
 
+    const curveY = Math.pow(normalized, 2) * settings.curveHeight;
 
-        // First and last cards are larger
+    // Vertical position
 
-        const isEdge =
-            index === 0 ||
-            index === cards.length - 1;
+    const y = baseY + curveY;
 
+    // Image rotation
 
-        // Two-row staggered layout
+    const rotationY = direction * normalized * settings.rotation;
 
-        const row = index % 2;
+    const rotationZ = direction * normalized * -4;
 
-        const baseY = row === 0 ? 0 : 100;
+    // Depth and scale
 
-        const curveY =
-            Math.pow(normalized, 2) *
-            settings.curveHeight;
+    const depth = normalized * settings.depth;
 
+    const scale = 1 - normalized * 0.08;
 
-        // Vertical position
+    // Large edge image treatment
 
-        const y = baseY + curveY;
+    const finalY = isEdge ? 0 : y;
 
+    const finalRotationY = isEdge ? direction * 5 : rotationY;
 
-        // Image rotation
+    const finalRotationZ = isEdge ? 0 : rotationZ;
 
-        const rotationY =
-            direction *
-            normalized *
-            settings.rotation;
+    const finalScale = isEdge ? 1 : scale;
 
-        const rotationZ =
-            direction *
-            normalized *
-            -4;
+    // Apply transforms
 
+    gsap.set(card, {
+      x: x - card.offsetWidth / 2,
 
-        // Depth and scale
+      y: finalY,
 
-        const depth =
-            normalized * settings.depth;
+      z: depth,
 
-        const scale =
-            1 - normalized * 0.08;
+      rotationY: finalRotationY,
 
+      rotationZ: finalRotationZ,
 
-        // Large edge image treatment
+      scale: finalScale,
 
-        const finalY = isEdge ? 0 : y;
+      opacity: 1,
 
-        const finalRotationY =
-            isEdge ? direction * 5 : rotationY;
-
-        const finalRotationZ =
-            isEdge ? 0 : rotationZ;
-
-        const finalScale =
-            isEdge ? 1 : scale;
-
-
-        // Apply transforms
-
-        gsap.set(card, {
-
-            x: x - card.offsetWidth / 2,
-
-            y: finalY,
-
-            z: depth,
-
-            rotationY: finalRotationY,
-
-            rotationZ: finalRotationZ,
-
-            scale: finalScale,
-
-            opacity: 1,
-
-            zIndex: isEdge
-                ? 90
-                : 100 - Math.round(normalized * 40)
-
-        });
-
+      zIndex: isEdge ? 90 : 100 - Math.round(normalized * 40),
     });
-
+  });
 }
-
 
 /* =====================================================
    6. DESTROY OLD SLIDER
 ===================================================== */
 
 function destroySlider() {
+  if (galleryTrigger) {
+    galleryTrigger.kill();
 
-    if (galleryTrigger) {
+    galleryTrigger = null;
+  }
 
-        galleryTrigger.kill();
+  if (galleryTimeline) {
+    galleryTimeline.kill();
 
-        galleryTrigger = null;
+    galleryTimeline = null;
+  }
 
-    }
-
-    if (galleryTimeline) {
-
-        galleryTimeline.kill();
-
-        galleryTimeline = null;
-
-    }
-
-    gsap.killTweensOf(sliderState);
-
+  gsap.killTweensOf(sliderState);
 }
-
 
 /* =====================================================
    7. CREATE SCROLL CONTROLLED SLIDER
 ===================================================== */
 
 function createCurvedSlider() {
+  if (!hero || !gallery || !cards.length) return;
 
-    if (!hero || !gallery || !cards.length) return;
+  // Remove old animation
 
+  destroySlider();
 
-    // Remove old animation
+  const settings = getSliderSettings();
 
-    destroySlider();
+  // Reset animation state
 
+  sliderState.progress = 0;
 
-    const settings = getSliderSettings();
+  // Initial gallery positions
 
+  renderGallery();
 
-    // Reset animation state
+  // Create scroll animation
 
-    sliderState.progress = 0;
+  galleryTimeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: hero,
 
+      start: "top top",
 
-    // Initial gallery positions
+      end: () => {
+        return "+=" + window.innerHeight * settings.scrollDistance;
+      },
 
-    renderGallery();
+      scrub: 1,
 
+      pin: true,
 
-    // Create scroll animation
+      pinSpacing: true,
 
-    galleryTimeline = gsap.timeline({
+      anticipatePin: 1,
 
-        scrollTrigger: {
+      invalidateOnRefresh: true,
 
-            trigger: hero,
+      markers: false,
 
-            start: "top top",
+      onUpdate: renderGallery,
 
-            end: () => {
+      onRefresh: renderGallery,
+    },
+  });
 
-                return "+=" +
-                    window.innerHeight *
-                    settings.scrollDistance;
+  // Scroll controls gallery movement
 
-            },
+  galleryTimeline.to(sliderState, {
+    progress: 1,
 
-            scrub: 1,
+    duration: 1,
 
-            pin: true,
+    ease: "none",
 
-            pinSpacing: true,
+    onUpdate: renderGallery,
+  });
 
-            anticipatePin: 1,
-
-            invalidateOnRefresh: true,
-
-            markers: false,
-
-            onUpdate: renderGallery,
-
-            onRefresh: renderGallery
-
-        }
-
-    });
-
-
-    // Scroll controls gallery movement
-
-    galleryTimeline.to(sliderState, {
-
-        progress: 1,
-
-        duration: 1,
-
-        ease: "none",
-
-        onUpdate: renderGallery
-
-    });
-
-
-    galleryTrigger =
-        galleryTimeline.scrollTrigger;
-
-
+  galleryTrigger = galleryTimeline.scrollTrigger;
 }
-
 
 /* =====================================================
    8. INITIALIZE WEBSITE
 ===================================================== */
 
 function initializeWebsite() {
+  if (!hero || !gallery || !cards.length) {
+    console.warn("Hero or gallery elements are missing.");
 
-    if (!hero || !gallery || !cards.length) {
+    return;
+  }
 
-        console.warn(
-            "Hero or gallery elements are missing."
-        );
+  createCurvedSlider();
 
-        return;
-
-    }
-
-
-    createCurvedSlider();
-
-    ScrollTrigger.refresh();
-
+  ScrollTrigger.refresh();
 }
-
 
 /* =====================================================
    9. RESIZE HANDLING
 ===================================================== */
 
 window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
 
-    clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    createCurvedSlider();
 
-    resizeTimer = setTimeout(() => {
-
-        createCurvedSlider();
-
-        ScrollTrigger.refresh();
-
-    }, 350);
-
+    ScrollTrigger.refresh();
+  }, 350);
 });
-
 
 /* =====================================================
    10. SMOOTH ANCHOR NAVIGATION
 ===================================================== */
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (event) {
+    const href = this.getAttribute("href");
 
-    anchor.addEventListener("click", function(event) {
+    if (!href || href === "#") return;
 
-        const href = this.getAttribute("href");
+    const target = document.querySelector(href);
 
-        if (!href || href === "#") return;
+    if (!target) return;
 
-        const target = document.querySelector(href);
+    event.preventDefault();
 
-        if (!target) return;
+    closeMobileMenu();
 
+    // Scroll to target
 
-        event.preventDefault();
+    target.scrollIntoView({
+      behavior: "smooth",
 
-        closeMobileMenu();
-
-
-        // Scroll to target
-
-        target.scrollIntoView({
-
-            behavior: "smooth",
-
-            block: "start"
-
-        });
-
+      block: "start",
     });
-
+  });
 });
-
 
 /* =====================================================
    11. PAGE VISIBILITY HANDLING
 ===================================================== */
 
 document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    ScrollTrigger.getAll().forEach((trigger) => {
+      trigger.disable(false);
+    });
+  } else {
+    ScrollTrigger.getAll().forEach((trigger) => {
+      trigger.enable(false);
+    });
 
-    if (document.hidden) {
-
-        ScrollTrigger.getAll().forEach(trigger => {
-
-            trigger.disable(false);
-
-        });
-
-    } else {
-
-        ScrollTrigger.getAll().forEach(trigger => {
-
-            trigger.enable(false);
-
-        });
-
-        ScrollTrigger.refresh();
-
-    }
-
+    ScrollTrigger.refresh();
+  }
 });
-
 
 /* =====================================================
    12. PAGE LOAD
 ===================================================== */
 
 if (document.readyState === "complete") {
-
-    initializeWebsite();
-
+  initializeWebsite();
 } else {
-
-    window.addEventListener(
-        "load",
-        initializeWebsite,
-        { once: true }
-    );
-
+  window.addEventListener("load", initializeWebsite, { once: true });
 }
 
+/* V PROMOTE MEDIA - BLOG ANIMATIONS */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const blogCards = document.querySelectorAll(".vp-blog-card");
+
+  if (!("IntersectionObserver" in window)) {
+    blogCards.forEach((card) => {
+      card.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, observerInstance) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          const index = [...blogCards].indexOf(card);
+
+          setTimeout(
+            () => {
+              card.classList.add("is-visible");
+            },
+            (index % 3) * 140,
+          );
+
+          observerInstance.unobserve(card);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -40px 0px",
+    },
+  );
+
+  blogCards.forEach((card) => {
+    observer.observe(card);
+  });
+});
 
 /* =====================================================
    END OF SCRIPT
