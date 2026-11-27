@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/enrqxhaa/image/upload/v1795168141/favicon.png"
+    />
+    <title>VPromote CMS | Create Blog</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/cms.css" />
+    <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet" />
+  </head>
+  <body class="cms-body">
+    <div class="cms-shell">
+      <aside class="cms-sidebar">
+        <a class="cms-brand" href="../index.html"
+          ><img src="../assets/img/logo.png" alt="" /></a>
+        <nav class="cms-nav">
+          <a href="dashboard.html">Dashboard</a
+          ><a href="blogs.html">All Blogs</a
+          ><a class="active" href="create-blog.html">Create New Blog</a
+          ><a href="../blog.html" target="_blank">View Website Blogs ↗</a>
+        </nav>
+        <button class="cms-logout" id="logout">↪ Sign out</button
+        ><small>VPromote Media · Team workspace</small>
+      </aside>
+      <main class="cms-main">
+        <header class="cms-top">
+          <div>
+            <h1 id="pageTitle">Create new blog</h1>
+            <p>Write, optimize and publish an article.</p>
+          </div>
+          <a class="cms-btn secondary" href="blogs.html">← Back to blogs</a>
+        </header>
+        <div id="message" class="cms-message"></div>
+        <form id="blogForm" class="cms-form">
+          <section class="cms-card cms-fields">
+            <div class="cms-field">
+              <label for="title">Blog title *</label
+              ><input
+                id="title"
+                required
+                maxlength="180"
+                placeholder="Enter an engaging blog title"
+              />
+            </div>
+            <div class="cms-field">
+              <label for="slug">URL slug *</label
+              ><input id="slug" required placeholder="your-blog-url" /><span
+                class="cms-help"
+                >Use lowercase words separated by hyphens.</span
+              >
+            </div>
+            <div class="cms-field">
+              <label for="excerpt">Short description / excerpt</label
+              ><textarea
+                id="excerpt"
+                maxlength="320"
+                placeholder="A short summary shown on blog cards and search previews."
+              ></textarea>
+            </div>
+            <div class="cms-field cms-editor-field">
+              <div class="cms-editor-heading">
+                <label for="contentEditor">Article content *</label>
+                <span class="cms-editor-note">Format your article section by section</span>
+              </div>
+              <div id="contentToolbar" class="cms-rich-toolbar">
+                <span class="ql-formats">
+                  <select class="ql-header" aria-label="Text style">
+                    <option selected></option>
+                    <option value="2">Heading 2</option>
+                    <option value="3">Heading 3</option>
+                  </select>
+                </span>
+                <span class="ql-formats">
+                  <button class="ql-bold" aria-label="Bold"></button>
+                  <button class="ql-italic" aria-label="Italic"></button>
+                  <button class="ql-underline" aria-label="Underline"></button>
+                  <button class="ql-strike" aria-label="Strikethrough"></button>
+                </span>
+                <span class="ql-formats">
+                  <button class="ql-list" value="ordered" aria-label="Numbered list"></button>
+                  <button class="ql-list" value="bullet" aria-label="Bullet list"></button>
+                  <button class="ql-blockquote" aria-label="Quote"></button>
+                </span>
+                <span class="ql-formats">
+                  <button class="ql-link" aria-label="Insert link"></button>
+                  <button class="ql-image" aria-label="Upload image"></button>
+                  <button class="ql-clean" aria-label="Clear formatting"></button>
+                </span>
+              </div>
+              <div id="contentEditor" class="cms-rich-editor" aria-label="Blog article editor"></div>
+              <textarea id="content" name="content" hidden></textarea>
+              <span class="cms-help">Use Heading 2 for main sections, Heading 3 for subheadings, and Normal text for paragraphs. Images are uploaded to your Supabase blog-images bucket.</span>
+              <div class="cms-live-preview-wrap">
+                <div class="cms-preview-top">
+                  <strong>Live article preview</strong>
+                  <span>Preview updates as you write</span>
+                </div>
+                <div id="contentPreview" class="cms-content-preview">
+                  <p class="cms-preview-placeholder">Your formatted article will appear here.</p>
+                </div>
+              </div>
+            </div>
+            <div class="cms-form-actions">
+              <button class="cms-btn cms-btn-draft" type="submit" name="intent" value="draft">
+                Save draft</button
+              ><button
+                class="cms-btn secondary cms-btn-schedule"
+                type="submit"
+                name="intent"
+                value="schedule"
+              >
+                Save as scheduled</button
+              ><button
+                class="cms-btn secondary cms-btn-publish"
+                type="submit"
+                name="intent"
+                value="publish"
+              >
+                Publish article
+              </button>
+            </div>
+          </section>
+          <aside class="cms-fields">
+            <section class="cms-card cms-fields">
+              <div class="cms-field">
+                <label for="category">Category</label
+                ><select id="category">
+                  <option value="">Select category</option>
+                </select>
+              </div>
+              <div class="cms-field">
+                <label for="image">Featured image</label
+                ><input
+                  id="image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                /><span class="cms-help">JPG, PNG or WebP · Maximum 5 MB</span
+                ><img
+                  id="imagePreview"
+                  alt="Preview"
+                  style="
+                    display: none;
+                    width: 100%;
+                    border-radius: 10px;
+                    object-fit: cover;
+                    max-height: 180px;
+                  "
+                />
+              </div>
+              <div class="cms-field">
+                <label for="status">Publishing status</label
+                ><select id="status">
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                  <option value="scheduled">Scheduled</option>
+                </select>
+              </div>
+              <div class="cms-field" id="scheduleField" style="display: none">
+                <label for="scheduledAt">Schedule date & time</label
+                ><input id="scheduledAt" type="datetime-local" />
+              </div>
+              <label
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 9px;
+                  font-size: 12px;
+                "
+                ><input id="featured" type="checkbox" /> Feature this
+                article</label
+              >
+            </section>
+            <section class="cms-card cms-fields">
+              <h2 style="font: 700 16px Montserrat; margin: 0; color: #112249">
+                SEO settings
+              </h2>
+              <div class="cms-field">
+                <label for="seoTitle">SEO title</label
+                ><input
+                  id="seoTitle"
+                  maxlength="70"
+                  placeholder="Search engine title"
+                />
+              </div>
+              <div class="cms-field">
+                <label for="seoDescription">Meta description</label
+                ><textarea
+                  id="seoDescription"
+                  maxlength="160"
+                  placeholder="Describe this article for search engines."
+                ></textarea>
+              </div>
+              <div class="cms-field">
+                <label for="keyword">Focus keyword</label
+                ><input id="keyword" placeholder="e.g. digital marketing" />
+              </div>
+            </section>
+          </aside>
+        </form>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+    <script type="module" src="../assets/js/cms/create-blog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/enrqxhaa/image/upload/v1795168141/favicon.png"
+    />
+    <title>VPromote CMS | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/cms.css" />
+  </head>
+  <body class="cms-body">
+    <main class="cms-card cms-login">
+      <a class="cms-brand" href="index.html"
+        ><img src="../assets/img/logo_dark.png" alt="" /></a>
+      <h1 style="margin-top: 28px">Welcome back</h1>
+      <p>Sign in to manage your website blogs.</p>
+      <div id="message" class="cms-message"></div>
+      <form id="loginForm">
+        <div class="cms-field">
+          <label for="email">Email address</label
+          ><input
+            id="email"
+            type="email"
+            required
+            autocomplete="username"
+            placeholder="you@company.com"
+          />
+        </div>
+        <div class="cms-field">
+          <label for="password">Password</label
+          ><input
+            id="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Enter your password"
+          />
+        </div>
+        <button class="cms-btn" type="submit">Sign in to dashboard</button>
+      </form>
+      <p style="margin-top: 22px; font-size: 11px">
+        Team access only · VPromote Media
+      </p>
+    </main>
+    <script type="module" src="../assets/js/cms/login.js"></script>
+  </body>
+</html>
